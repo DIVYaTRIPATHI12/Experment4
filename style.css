@@ -1,0 +1,137 @@
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #1a1a1a, #390303);
+    padding: 12px 40px;
+    box-shadow: 0 2px 5px rgba(170, 88, 88, 0.2);
+    border-radius: 10px;
+    position: relative;
+    z-index: 1000;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+}
+
+.hamburger {
+    display: none; 
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #3bc231;
+}
+
+#gallery {
+    padding: 40px 20px;
+    background: #ba5757;
+    border: 2px solid #3153c2;
+    border-radius: 10px;
+    margin-top: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.gallery {
+    margin-bottom: 20px;
+    overflow: hidden;
+    position: relative;
+
+}
+
+#mainImage {
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    height: auto;
+    max-height: none;
+    border: 5px solid #390303;
+    border-radius: 15px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    object-fit: cover;
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* --- Thumbnails Layout --- */
+.thumbnails {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding: 10px 0;
+    flex-wrap: wrap;
+}
+
+.thumbnails img {
+    width: 100px;
+    height: 75px;
+    object-fit: cover;
+    cursor: pointer;
+    border: 3px solid transparent;
+    border-radius: 8px;
+    transition: all 0.2s ease-out;
+    opacity: 0.7;
+}
+
+
+.thumbnails img:hover {
+    border-color: #ffd369;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    opacity: 1;
+}
+
+.thumbnails img.active-thumb {
+    border-color: #007BFF;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.6);
+    opacity: 1;
+}
+
+
+@media (max-width: 768px) {
+   
+    .hamburger {
+        display: block;
+    }
+
+   
+    .nav-links {
+        display: none; 
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: #1a1a1a;
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0 4px 5px rgba(0, 0, 0, 0.5);
+        padding-bottom: 10px;
+    }
+
+    /* Mobile Link Styling */
+    .nav-links li {
+        text-align: center;
+        padding: 10px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+ 
+    .nav-links.active {
+        display: flex;
+    }
+}
+
+@media (max-width: 600px) {
+    
+    .thumbnails {
+        gap: 10px;
+    }
+    .thumbnails img {
+        width: 70px;
+        height: 50px;
+    }
+}
